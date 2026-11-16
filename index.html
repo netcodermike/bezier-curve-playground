@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drag three control points and trace how linear interpolation constructs a quadratic Bézier curve.">
+  <title>Bézier Curve Playground</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<main>
+  <div class="heading">
+    <div><h1>Bézier Curve Playground</h1><p>Drag three control points and trace how linear interpolation constructs a quadratic Bézier curve.</p></div>
+    <a href="https://github.com/netcodermike/bezier-curve-playground">Project source ↗</a>
+  </div>
+  <div class="workspace">
+    <section class="panel stage" aria-label="Project workspace">
+      <canvas width="760" height="440" tabindex="0" aria-label="Quadratic Bézier curve. Use the arrow keys to move the selected handle."></canvas>
+      <p id="reading" role="status"></p>
+    </section>
+    <section class="panel controls" aria-label="Controls">
+      <label for="progress">Parameter t<input id="progress" type="range" min="0" max="100" value="45"></label>
+        <label for="handle">Keyboard handle<select id="handle"><option value="0">Start</option><option value="1" selected>Control</option><option value="2">End</option></select></label>
+        <p>Drag the handles or select a handle, focus the plot, and use the arrow keys.</p>
+        <p>The orange segment joins points on the dashed control polygon. The gold point divides that segment at the same value of t.</p>
+        <button type="button" id="reset">Reset curve</button>
+    </section>
+  </div>
+</main>
+</body>
+</html>
