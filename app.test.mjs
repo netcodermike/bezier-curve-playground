@@ -1,6 +1,11 @@
 import assert from 'node:assert/strict';
-import { construction } from './app.mjs';
+import { construction, mix, splitQuadratic } from './app.mjs';
 const anchors = [[0, 0], [10, 20], [20, 0]];
 assert.deepEqual(construction(anchors, .5), { left: [5, 10], right: [15, 10], point: [10, 10] });
 assert.deepEqual(construction(anchors, 0).point, anchors[0]);
 assert.deepEqual(construction(anchors, 1).point, anchors[2]);
+assert.deepEqual(mix([Number.MAX_VALUE,0],[-Number.MAX_VALUE,0],.5),[0,0]);
+const [left,right]=splitQuadratic(anchors,.5);
+assert.deepEqual(left.at(-1),right[0]);
+assert.deepEqual(construction(left,.5).point,construction(anchors,.25).point);
+assert.deepEqual(construction(right,.5).point,construction(anchors,.75).point);
